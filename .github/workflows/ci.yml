@@ -130,7 +130,6 @@ jobs:
         run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9
       - name: Validate Compose files
         run: |
-          cp backend/.env.example backend/.env.dev
           docker compose -f docker-compose.yml config --quiet
           docker compose -f docker-compose.release.yml config --quiet
       - name: Build production image
